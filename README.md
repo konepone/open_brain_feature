@@ -15,17 +15,35 @@ Save and search your [Open Brain](https://github.com/benclawbot/open-brain) seco
 - **Delete thoughts** — remove thoughts directly from search results
 - **Keyboard shortcut** — `Ctrl+Shift+B` (or `Cmd+Shift+B` on Mac) to open
 
-## Prerequisites
+## Quick Start
 
-You need a running [Open Brain](https://github.com/benclawbot/open-brain) setup with:
-- A Supabase project with the `thoughts` table and `match_thoughts` function
+### 1. Download the extension
+
+**Option A — Git clone:**
+```bash
+git clone https://github.com/konepone/open_brain_feature.git
+```
+
+**Option B — Download ZIP:**
+1. Click the green **Code** button at the top of this page
+2. Click **Download ZIP**
+3. Unzip the folder somewhere on your computer
+
+### 2. Install in Chrome
+
+1. Open **chrome://extensions/** in your browser
+2. Enable **Developer mode** (toggle in the top right)
+3. Click **Load unpacked**
+4. Navigate to the `chrome-extension/` folder inside the downloaded repo and select it
+5. The Open Brain icon should now appear in your toolbar
+
+### 3. Set up the backend
+
+You need a running [Open Brain](https://github.com/benclawbot/open-brain) Supabase project with:
+- The `thoughts` table and `match_thoughts` function
 - An [OpenRouter](https://openrouter.ai) API key (for embeddings + metadata extraction)
 
-## Setup
-
-### 1. Deploy the brain-api Edge Function
-
-The `supabase-function/` folder contains a Supabase Edge Function that acts as the REST API between the Chrome Extension and your Supabase database.
+Deploy the brain-api Edge Function (included in `supabase-function/`):
 
 ```bash
 # Set your secrets (one-time)
@@ -36,16 +54,9 @@ supabase secrets set BRAIN_API_KEY=$(openssl rand -hex 16) --project-ref YOUR_PR
 supabase functions deploy brain-api --project-ref YOUR_PROJECT_REF --no-verify-jwt
 ```
 
-Note down the `BRAIN_API_KEY` you generated — you'll need it for the extension settings.
+Note down the `BRAIN_API_KEY` you generated — you'll need it in step 4.
 
-### 2. Load the Chrome Extension
-
-1. Open `chrome://extensions/` in Chrome
-2. Enable **Developer mode** (top right)
-3. Click **Load unpacked**
-4. Select the `chrome-extension/` folder from this repo
-
-### 3. Configure the Extension
+### 4. Configure the extension
 
 1. Click the Open Brain icon in your toolbar (or press `Ctrl+Shift+B`)
 2. The settings panel opens automatically on first use
